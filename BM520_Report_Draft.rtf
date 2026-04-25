@@ -1,0 +1,87 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}}
+\fs24
+\b BM520 Project Report Draft\b0\par
+\par
+\b Title:\b0  Design of Classical and AI-Based MIMO Decoders for IoMT Transmission Reliability\par
+\b Course:\b0  BM5201 Medical Telemetry\par
+\b Approach:\b0  Approach 1 (Linear Decoders: ZF/MMSE + AI Refinement)\par
+\par
+\b 1. Introduction\b0\par
+Internet of Medical Things (IoMT) systems require reliable wireless transmission of biomedical data such as ECG and EEG signals. In multi-antenna wireless links, symbol detection at the receiver is affected by channel fading and noise, which may increase bit errors. This project evaluates practical MIMO detection approaches for reliable telemetry communication.\par
+The objective is to compare classical linear decoders (ZF and MMSE) with an AI-assisted method (MMSE output refined by a neural network) using MATLAB simulation. The system is tested under Rayleigh fading and AWGN over a range of SNR values. Performance is evaluated using BER versus SNR. The project demonstrates how AI can support classical signal processing methods in medical telemetry communication scenarios.\par
+\par
+\b 2. Literature Review\b0\par
+Classical MIMO detection methods such as Zero Forcing (ZF) and Minimum Mean Square Error (MMSE) are widely used due to their low complexity and analytical formulation. ZF suppresses interference by matrix inversion but may amplify noise. MMSE balances interference suppression and noise robustness, often giving better BER in low-to-medium SNR.\par
+Recent AI-based methods use neural networks to improve symbol detection, either by replacing classical detectors or refining their outputs. Hybrid methods are attractive because they keep classical interpretability while benefiting from data-driven correction.\par
+\par
+\b 3. Methods\b0\par
+\b 3.1 Classical Method\par\b0
+A 2x2 MIMO system with BPSK modulation is simulated. Channel matrix elements follow Rayleigh fading and additive white Gaussian noise is added at the receiver. Two classical detectors are implemented:\par
+- ZF: xhat = pinv(H)*y\par
+- MMSE: xhat = (H'*H + sigma2*I)^(-1) * H' * y\par
+\par
+\b 3.2 AI/ML Method\par\b0
+A feedforward neural network is trained to refine MMSE outputs.\par
+Input: real and imaginary parts of MMSE symbol estimates.\par
+Target: transmitted BPSK symbols (-1, +1).\par
+Training algorithm: Levenberg-Marquardt (trainlm).\par
+Data split: 70% training, 15% validation, 15% testing.\par
+\par
+\b 3.3 Simulation Workflow\par\b0
+1) Generate random bits\par
+2) Apply BPSK modulation\par
+3) Apply 2x2 Rayleigh channel and AWGN\par
+4) Detect with ZF and MMSE\par
+5) Apply NN refinement on MMSE output\par
+6) Demodulate and compute BER\par
+7) Repeat for SNR = 0:2:20 dB\par
+\par
+\b 4. Results\b0\par
+\b 4.1 BER Table\par\b0
+\tab SNR(dB)\tab BER_ZF\tab BER_MMSE\tab BER_MMSE_NN\par
+\tab 0\tab 0.14463\tab 0.090375\tab 0.09075\par
+\tab 2\tab 0.11588\tab 0.07075\tab 0.070625\par
+\tab 4\tab 0.074875\tab 0.04375\tab 0.043\par
+\tab 6\tab 0.054125\tab 0.031875\tab 0.032375\par
+\tab 8\tab 0.03575\tab 0.021875\tab 0.021125\par
+\tab 10\tab 0.023625\tab 0.013375\tab 0.01375\par
+\tab 12\tab 0.0135\tab 0.00675\tab 0.007\par
+\tab 14\tab 0.00925\tab 0.00575\tab 0.006375\par
+\tab 16\tab 0.004125\tab 0.00325\tab 0.003125\par
+\tab 18\tab 0.00425\tab 0.002\tab 0.002125\par
+\tab 20\tab 0.002125\tab 0.00125\tab 0.001375\par
+\par
+\b 4.2 Discussion of Results\par\b0
+BER decreases as SNR increases for all methods, confirming correct model behavior. MMSE outperforms ZF across the tested SNR range, which matches theory due to MMSE's noise-aware formulation. The MMSE+NN method shows performance close to MMSE, with slight improvement at some points and slight degradation at others. This indicates the simple NN can learn useful corrections while maintaining competitive performance.\par
+\par
+\b 5. Discussion\b0\par
+The MMSE detector provided the most stable BER performance, while ZF remained the weaker baseline due to noise amplification. The AI-assisted method is feasible and functional but limited by small network size and simple features. For an undergraduate-level project, this hybrid approach is sufficient to demonstrate both classical and ML methods with clear comparison.\par
+\par
+\b 6. Conclusion and Future Work\b0\par
+This project implemented and compared ZF, MMSE, and MMSE+NN decoders for a 2x2 MIMO IoMT communication scenario in MATLAB. Results showed that MMSE consistently outperformed ZF, while the NN-refined MMSE achieved comparable BER performance. Future work may include QPSK or 16-QAM modulation, larger MIMO sizes, imperfect CSI, and channel coding (LDPC/Polar).\par
+\par
+\b 7. References (Starter)\b0\par
+[1] D. Tse and P. Viswanath, Fundamentals of Wireless Communication. Cambridge University Press, 2005.\par
+[2] A. Goldsmith, Wireless Communications. Cambridge University Press, 2005.\par
+[3] S. Haykin, Neural Networks and Learning Machines, 3rd ed. Pearson, 2009.\par
+[4] MathWorks, Deep Learning Toolbox Documentation. https://www.mathworks.com/help/deeplearning/\par
+\par
+\b Video / Demo Requirement (What It Means)\b0\par
+Based on your project booklet deliverables, your professor is asking for a short demonstration of your implemented project (simulation or prototype) and a presentation. This usually means:\par
+1) A 6-8 minute presentation explaining objective, methods, and results.\par
+2) A live or recorded walkthrough of your MATLAB simulation.\par
+3) Show key outputs: BER plot, comparison table, and brief interpretation.\par
+4) Explain each project block: transmitter, channel, decoder, AI refinement, output.\par
+5) Answer follow-up questions about why MMSE is better than ZF and how NN is used.\par
+\par
+\b Suggested 6-Minute Video Structure\b0\par
+0:00-0:40  Intro and project objective.\par
+0:40-1:30  Classical methods (ZF/MMSE) explanation.\par
+1:30-2:20  AI method (MMSE + NN) explanation.\par
+2:20-3:40  Run run_project.m and show training/evaluation.\par
+3:40-5:10  Show BER figure and BER table.\par
+5:10-6:00  Conclusion and future work.\par
+\par
+\b End of Draft\b0\par
+}
